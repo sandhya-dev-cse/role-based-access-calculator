@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException, Depends
+rom fastapi import FastAPI, HTTPException, Depends
+from fastapi.middleware.cors import CORSMiddleware
+
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
@@ -13,6 +15,16 @@ from backend.database import client
 # -----------------------------
 
 app = FastAPI(title="Role-Based Access Calculator API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3001",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # -----------------------------
@@ -44,8 +56,10 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
     "http://localhost:3000",
-    "http://127.0.0.1:8001"
+    "http://127.0.0.1:8001",
+    "https://role-based-access-calculator.onrender.com"
 ],
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
