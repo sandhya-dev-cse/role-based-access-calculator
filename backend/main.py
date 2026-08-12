@@ -1,5 +1,4 @@
-rom fastapi import FastAPI, HTTPException, Depends
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException, Depends
 
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -20,6 +19,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://localhost:3001",
+        "http://127.0.0.1:8001",
+        "https://role-based-access-calculator.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -48,22 +49,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 security = HTTPBearer()
 
 
-# -----------------------------
-# CORS
-# -----------------------------
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-    "http://localhost:3000",
-    "http://127.0.0.1:8001",
-    "https://role-based-access-calculator.onrender.com"
-],
-
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 # -----------------------------
