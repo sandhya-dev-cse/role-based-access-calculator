@@ -26,7 +26,6 @@ export default function Calculator() {
     }
 
     try {
-      // Find the operator
       let operation = "";
 
       if (display.includes("+")) {
@@ -44,7 +43,6 @@ export default function Calculator() {
         return;
       }
 
-      // Split the calculation
       const parts = display.split(
         operation === "*" ? "×" :
         operation === "/" ? "÷" :
@@ -64,7 +62,6 @@ export default function Calculator() {
         return;
       }
 
-      // Get login token
       const token = localStorage.getItem("access_token");
 
       if (!token) {
@@ -72,9 +69,10 @@ export default function Calculator() {
         return;
       }
 
-      // Send calculation to FastAPI
       const response = await fetch(
-        "http://127.0.0.1:8001/calculate",
+
+        "https://role-based-access-calculator.onrender.com/calculate",
+        
         {
           method: "POST",
           headers: {
@@ -96,10 +94,9 @@ export default function Calculator() {
         return;
       }
 
-      // Show result
       setDisplay(data.result.toString());
-
     } catch (error) {
+      console.error("Calculation error:", error);
       setError("Unable to connect to the server");
     }
   };

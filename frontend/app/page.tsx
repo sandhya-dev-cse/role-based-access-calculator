@@ -22,16 +22,21 @@ export default function Home() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8001/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username,
-          password,
-        }),
-      });
+      const response = await fetch(
+
+        "https://role-based-access-calculator.onrender.com/login",
+        
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username,
+            password,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -47,8 +52,8 @@ export default function Home() {
 
       // Go to dashboard
       router.push("/dashboard");
-
     } catch (error) {
+      console.error(error);
       setError("Unable to connect to the server");
     } finally {
       setLoading(false);
@@ -56,9 +61,8 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-zinc-900 p-8 rounded-2xl shadow-xl">
-
+    <main className="min-h-screen bg-zinc-950 flex items-center justify-center p-6">
+      <div className="w-full max-w-md">
         <h1 className="text-3xl font-bold text-white text-center">
           Role-Based Access
         </h1>
@@ -68,7 +72,6 @@ export default function Home() {
         </p>
 
         <div className="mt-8">
-
           <input
             type="text"
             placeholder="Username"
@@ -98,7 +101,6 @@ export default function Home() {
           >
             {loading ? "Logging in..." : "Login"}
           </button>
-
         </div>
 
         <p className="text-gray-400 text-center mt-6">
@@ -110,7 +112,6 @@ export default function Home() {
             Sign up
           </button>
         </p>
-
       </div>
     </main>
   );

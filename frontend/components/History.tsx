@@ -23,10 +23,14 @@ export default function History() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8001/history",
+
+        "https://role-based-access-calculator.onrender.com/history",
+        
         {
+          method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
           },
         }
       );
@@ -39,7 +43,8 @@ export default function History() {
       }
 
       setHistory(data.history || []);
-    } catch {
+    } catch (error) {
+      console.error(error);
       setError("Unable to connect to the server");
     }
   };
@@ -58,11 +63,12 @@ export default function History() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8001/history",
+        "https://role-based-access-calculator.onrender.com/history",
         {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
           },
         }
       );
@@ -75,7 +81,9 @@ export default function History() {
       }
 
       setHistory([]);
-    } catch {
+      setError("");
+    } catch (error) {
+      console.error(error);
       setError("Unable to connect to the server");
     }
   };
