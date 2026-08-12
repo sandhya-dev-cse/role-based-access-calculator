@@ -21,6 +21,7 @@ app.add_middleware(
         "http://localhost:3001",
         "http://127.0.0.1:8001",
         "https://role-based-access-calculator.onrender.com",
+        "https://role-based-access-calculator-cue63fvsp-next-js-project1.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
