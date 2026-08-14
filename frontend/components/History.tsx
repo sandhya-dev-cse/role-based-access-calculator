@@ -9,7 +9,13 @@ interface HistoryItem {
   result: number;
 }
 
-export default function History() {
+interface HistoryProps {
+  refreshTrigger?: number;
+}
+
+export default function History({
+  refreshTrigger = 0,
+}: HistoryProps) {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [error, setError] = useState("");
 
@@ -23,9 +29,7 @@ export default function History() {
       }
 
       const response = await fetch(
-
         "https://role-based-access-calculator.onrender.com/history",
-        
         {
           method: "GET",
           headers: {
@@ -43,6 +47,7 @@ export default function History() {
       }
 
       setHistory(data.history || []);
+      setError("");
     } catch (error) {
       console.error(error);
       setError("Unable to connect to the server");
@@ -51,7 +56,7 @@ export default function History() {
 
   useEffect(() => {
     fetchHistory();
-  }, []);
+  }, [refreshTrigger]);
 
   const clearHistory = async () => {
     try {
@@ -89,7 +94,7 @@ export default function History() {
   };
 
   return (
-    <div>
+    <div className="bg-zinc-900 p-4 sm:p-6 rounded-2xl">
       <h2 className="text-2xl font-bold text-white mb-6">
         Calculation History
       </h2>
@@ -104,7 +109,7 @@ export default function History() {
         </div>
       ) : (
         <>
-          <div className="space-y-3">
+          <div className="space-y-3 max-h-[500px] overflow-y-auto">
             {history.map((item, index) => (
               <div
                 key={index}
