@@ -32,7 +32,7 @@ export default function Signup() {
 
     try {
       const response = await fetch(
-        "https://role-based-access-calculator.onrender.com/signup",
+        "http://127.0.0.1:8000/signup",
         {
           method: "POST",
           headers: {

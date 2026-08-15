@@ -7,7 +7,7 @@ from passlib.context import CryptContext
 from jose import jwt, JWTError
 from datetime import datetime, timedelta
 
-from backend.database import client
+from database import client
 
 # -----------------------------
 # App
